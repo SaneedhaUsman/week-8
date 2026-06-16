@@ -1,0 +1,84 @@
+{{define "content"}}
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Manage Users</h2>
+        <a href="/admin/dashboard" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+            Back to Dashboard
+        </a>
+    </div>
+    
+    <!-- Search -->
+    <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+        <form method="GET" action="/admin/users" class="flex gap-4">
+            <input type="text" name="search" value="{{.search}}" 
+                   placeholder="Search by name or email..."
+                   class="flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+            <button type="submit" class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600">
+                Search
+            </button>
+        </form>
+    </div>
+    
+    <!-- Users Table -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        {{if .error}}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 m-4 rounded">
+            {{.error}}
+        </div>
+        {{else}}
+        <table class="min-w-full">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {{range .users}}
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">{{.ID}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">{{.Name}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">{{.Email}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs rounded {{if eq .Role "admin"}}bg-purple-100 text-purple-800{{else}}bg-blue-100 text-blue-800{{end}}">
+                            {{.Role}}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs rounded {{if eq .Status "active"}}bg-green-100 text-green-800{{else}}bg-red-100 text-red-800{{end}}">
+                            {{.Status}}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {{if eq .Role "user"}}
+                            {{if eq .Status "active"}}
+                            <form method="POST" action="/admin/users/{{.ID}}/block" style="display: inline;">
+                                <input type="hidden" name="_method" value="PUT">
+                                <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                                    Block
+                                </button>
+                            </form>
+                            {{else}}
+                            <form method="POST" action="/admin/users/{{.ID}}/unblock" style="display: inline;">
+                                <input type="hidden" name="_method" value="PUT">
+                                <button type="submit" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+                                    Unblock
+                                </button>
+                            </form>
+                            {{end}}
+                        {{else}}
+                            <span class="text-gray-400">System Admin</span>
+                        {{end}}
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+        {{end}}
+    </div>
+</div>
+{{end}}

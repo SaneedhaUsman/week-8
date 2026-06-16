@@ -1,0 +1,40 @@
+@"
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+__debug_bin
+
+# Go
+/vendor/
+/bin/
+/pkg/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+/logs/
+
+# OS
+Thumbs.db
+"@ | Out-File -FilePath .gitignore -Encoding utf8

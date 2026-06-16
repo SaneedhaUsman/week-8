@@ -1,0 +1,28 @@
+{{define "content"}}
+<div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Welcome, {{.name}}!</h2>
+        <a href="/logout" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Logout</a>
+    </div>
+    
+    <div class="border-t pt-4">
+        <p><strong>Email:</strong> {{.email}}</p>
+        <p><strong>Role:</strong> <span class="capitalize">{{.role}}</span></p>
+        <p><strong>User ID:</strong> {{.userID}}</p>
+    </div>
+    
+    {{if eq .role "admin"}}
+    <div class="mt-6 p-4 bg-blue-50 rounded">
+        <h3 class="text-lg font-semibold mb-2">Admin Panel</h3>
+        <div class="space-x-4">
+            <a href="/admin/dashboard" class="inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                Dashboard
+            </a>
+            <a href="/admin/users" class="inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                Manage Users
+            </a>
+        </div>
+    </div>
+    {{end}}
+</div>
+{{end}}
